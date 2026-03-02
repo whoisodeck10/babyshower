@@ -5,13 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Baby Shower Noah 💙</title>
 
+<!-- FUENTES ROMÁNTICAS -->
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+
 <style>
 
 /* ================= FONDO ANIMADO ================= */
 
 body{
     margin:0;
-    font-family:'Segoe UI', sans-serif;
+    font-family:'Quicksand', sans-serif;
     overflow-x:hidden;
     text-align:center;
     background:linear-gradient(-45deg,#87CEEB,#b3e5fc,#a1d8ff,#cbefff);
@@ -40,7 +43,8 @@ body{
 }
 
 #inicio h1{
-    font-size:28px;
+    font-family:'Pacifico', cursive;
+    font-size:30px;
     color:#1e88e5;
     animation:latido 1.5s infinite;
 }
@@ -125,6 +129,7 @@ body{
     margin:50px auto;
     box-shadow:0 15px 40px rgba(0,0,0,0.2);
     position:relative;
+    animation:fadeIn 1.5s ease;
 }
 
 .card::before,.card::after{
@@ -151,17 +156,30 @@ body{
 
 /* ================= TEXTO ================= */
 
-.nombre{
-    font-size:60px;
-    font-weight:bold;
-    color:#1e88e5;
-    text-shadow:0 0 20px #90caf9;
-    animation:brillo 2s infinite alternate;
+h1,h2,h3{
+    font-family:'Pacifico', cursive;
+    color:#1565c0;
 }
 
-@keyframes brillo{
-    from{transform:scale(1);}
-    to{transform:scale(1.07);}
+.nombre{
+    font-family:'Pacifico', cursive;
+    font-size:65px;
+    color:#1e88e5;
+    border-right:4px solid #1e88e5;
+    width:0;
+    margin:auto;
+    overflow:hidden;
+    white-space:nowrap;
+    animation:escribir 3s steps(10) forwards, parpadeo 0.8s infinite;
+}
+
+@keyframes escribir{
+    from{width:0;}
+    to{width:100%;}
+}
+
+@keyframes parpadeo{
+    50%{border-color:transparent;}
 }
 
 .osito{
@@ -178,6 +196,7 @@ button{
     font-size:16px;
     cursor:pointer;
     transition:0.3s;
+    font-family:'Quicksand', sans-serif;
 }
 
 .si{ background:#1e88e5; color:white; }
@@ -193,7 +212,6 @@ button:hover{
     position:fixed;
     width:8px;
     height:8px;
-    background:red;
     top:-10px;
     animation:caer 4s linear forwards;
 }
@@ -205,11 +223,17 @@ button:hover{
     }
 }
 
+/* ================= ANIMACIONES ================= */
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
 /* ================= RESPONSIVE ================= */
 
 @media(max-width:600px){
-    .nombre{font-size:42px;}
-    .card{margin:30px auto;}
+    .nombre{font-size:45px;}
     button{width:100%;}
 }
 
@@ -218,17 +242,14 @@ button:hover{
 
 <body>
 
-<!-- Pantalla inicial -->
 <div id="inicio" onclick="entrar()">
 <h1>Toca la pantalla para abrir la invitación 💙</h1>
 </div>
 
-<!-- Música -->
 <audio id="musica" loop>
 <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_6e8f3b21aa.mp3" type="audio/mp3">
 </audio>
 
-<!-- Elementos fondo -->
 <div class="nube" style="top:40px;"></div>
 <div class="nube" style="top:140px;animation-delay:20s;"></div>
 <div class="nube" style="top:260px;animation-delay:40s;"></div>
@@ -241,7 +262,7 @@ button:hover{
 <div class="container">
 <div class="card">
 
-<img class="osito" src="https://media1.giphy.com/media/arfs4GzcJea2XbjNpW/giphy.gif">
+<img class="osito" src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExazFtNHp5eWlzbHEzNWUzcjluMWRmejJ6c2hwbnQwMGR5YTd1MmRhZyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/ZAz0fbXsh1F1wogmEk/giphy.gif">
 
 <h2>La dulce espera está por terminar</h2>
 <h1>MY BABY SHOWER</h1>
@@ -286,7 +307,7 @@ document.getElementById("inicio").style.display="none";
 document.getElementById("musica").play();
 }
 
-// Globos constantes
+// Globos
 setInterval(()=>{
 let g=document.createElement("div");
 g.className="globo";
@@ -296,7 +317,6 @@ document.body.appendChild(g);
 setTimeout(()=>g.remove(),8000);
 },400);
 
-// Confirmación
 function mostrarConfirmacion(){
 document.getElementById("confirmacion").style.display="block";
 crearConfeti();
@@ -321,7 +341,6 @@ function abrirMapa(){
 window.open("https://maps.app.goo.gl/PsD1BdGyWuFuyV7e6","_blank");
 }
 
-// Confeti
 function crearConfeti(){
 for(let i=0;i<80;i++){
 let c=document.createElement("div");
