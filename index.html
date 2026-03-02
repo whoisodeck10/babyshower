@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Baby Shower Noah 💙</title>
+
+<style>
+
+/* ================= FONDO ANIMADO ================= */
+
+body{
+    margin:0;
+    font-family:'Segoe UI', sans-serif;
+    overflow-x:hidden;
+    text-align:center;
+    background:linear-gradient(-45deg,#87CEEB,#b3e5fc,#a1d8ff,#cbefff);
+    background-size:400% 400%;
+    animation:gradient 15s ease infinite;
+}
+
+@keyframes gradient{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* ================= PANTALLA INICIAL ================= */
+
+#inicio{
+    position:fixed;
+    inset:0;
+    background:rgba(255,255,255,0.95);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    z-index:999;
+    cursor:pointer;
+}
+
+#inicio h1{
+    font-size:28px;
+    color:#1e88e5;
+    animation:latido 1.5s infinite;
+}
+
+@keyframes latido{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.1);}
+    100%{transform:scale(1);}
+}
+
+/* ================= NUBES ================= */
+
+.nube{
+    position:absolute;
+    background:white;
+    width:160px;
+    height:80px;
+    border-radius:60px;
+    opacity:0.6;
+    animation:mover 60s linear infinite;
+}
+
+@keyframes mover{
+    from{transform:translateX(-200px);}
+    to{transform:translateX(120vw);}
+}
+
+/* ================= ARCOIRIS ================= */
+
+.arcoiris{
+    position:absolute;
+    width:350px;
+    height:170px;
+    border-radius:170px 170px 0 0;
+    background:conic-gradient(red,orange,yellow,green,blue,indigo,violet);
+    bottom:0;
+    left:50%;
+    transform:translateX(-50%);
+    opacity:0.25;
+}
+
+/* ================= PAJAROS ================= */
+
+.pajarito{
+    position:absolute;
+    font-size:22px;
+    animation:volar 20s linear infinite;
+}
+
+@keyframes volar{
+    from{transform:translateX(-50px);}
+    to{transform:translateX(120vw);}
+}
+
+/* ================= GLOBOS ================= */
+
+.globo{
+    position:absolute;
+    font-size:28px;
+    animation:subir 8s linear infinite;
+}
+
+@keyframes subir{
+    from{transform:translateY(100vh);}
+    to{transform:translateY(-10vh);}
+}
+
+/* ================= TARJETA NUBE ================= */
+
+.container{
+    padding:20px;
+    position:relative;
+    z-index:2;
+}
+
+.card{
+    background:rgba(255,255,255,0.95);
+    padding:25px;
+    border-radius:50px;
+    width:90%;
+    max-width:480px;
+    margin:50px auto;
+    box-shadow:0 15px 40px rgba(0,0,0,0.2);
+    position:relative;
+}
+
+.card::before,.card::after{
+    content:"";
+    position:absolute;
+    background:white;
+    border-radius:50%;
+    z-index:-1;
+}
+
+.card::before{
+    width:120px;
+    height:120px;
+    top:-40px;
+    left:30px;
+}
+
+.card::after{
+    width:140px;
+    height:140px;
+    top:-50px;
+    right:30px;
+}
+
+/* ================= TEXTO ================= */
+
+.nombre{
+    font-size:60px;
+    font-weight:bold;
+    color:#1e88e5;
+    text-shadow:0 0 20px #90caf9;
+    animation:brillo 2s infinite alternate;
+}
+
+@keyframes brillo{
+    from{transform:scale(1);}
+    to{transform:scale(1.07);}
+}
+
+.osito{
+    width:170px;
+}
+
+/* ================= BOTONES ================= */
+
+button{
+    padding:12px 20px;
+    margin:10px;
+    border:none;
+    border-radius:25px;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.si{ background:#1e88e5; color:white; }
+.no{ background:#f44336; color:white; }
+
+button:hover{
+    transform:scale(1.1);
+}
+
+/* ================= CONFETI ================= */
+
+.confeti{
+    position:fixed;
+    width:8px;
+    height:8px;
+    background:red;
+    top:-10px;
+    animation:caer 4s linear forwards;
+}
+
+@keyframes caer{
+    to{
+        transform:translateY(110vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:600px){
+    .nombre{font-size:42px;}
+    .card{margin:30px auto;}
+    button{width:100%;}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Pantalla inicial -->
+<div id="inicio" onclick="entrar()">
+<h1>Toca la pantalla para abrir la invitación 💙</h1>
+</div>
+
+<!-- Música -->
+<audio id="musica" loop>
+<source src="https://cdn.pixabay.com/audio/2022/03/15/audio_6e8f3b21aa.mp3" type="audio/mp3">
+</audio>
+
+<!-- Elementos fondo -->
+<div class="nube" style="top:40px;"></div>
+<div class="nube" style="top:140px;animation-delay:20s;"></div>
+<div class="nube" style="top:260px;animation-delay:40s;"></div>
+
+<div class="arcoiris"></div>
+
+<div class="pajarito" style="top:90px;">🐦</div>
+<div class="pajarito" style="top:180px;animation-delay:8s;">🐦</div>
+
+<div class="container">
+<div class="card">
+
+<img class="osito" src="https://media1.giphy.com/media/arfs4GzcJea2XbjNpW/giphy.gif">
+
+<h2>La dulce espera está por terminar</h2>
+<h1>MY BABY SHOWER</h1>
+
+<div class="nombre">NOAH</div>
+
+<h3>¡Acompáñanos a celebrar este día tan especial!</h3>
+
+<p><strong>Sábado 14 de Marzo 2026</strong><br>
+A partir de las 3:00 p.m</p>
+
+<p><strong>Ubicación</strong><br>
+Calle Violeta No.158 B<br>
+Col. Santa Rosa<br>
+C.P. 78115</p>
+
+<button onclick="abrirMapa()">Ver en Google Maps 📍</button>
+
+<hr>
+
+<h3>¿Confirmas tu asistencia?</h3>
+
+<button class="si" onclick="mostrarConfirmacion()">Sí asistiré 💙</button>
+<button class="no" onclick="noAsiste()">No podré asistir 😢</button>
+
+<div id="confirmacion" style="display:none;">
+<p>¿Cuántas personas te acompañan?</p>
+<input type="number" id="personas" min="1" max="10" value="1">
+<br>
+<button class="si" onclick="enviarWhatsApp()">Enviar Confirmación 📲</button>
+</div>
+
+<div id="mensajeFinal"></div>
+
+</div>
+</div>
+
+<script>
+
+function entrar(){
+document.getElementById("inicio").style.display="none";
+document.getElementById("musica").play();
+}
+
+// Globos constantes
+setInterval(()=>{
+let g=document.createElement("div");
+g.className="globo";
+g.innerHTML="🎈";
+g.style.left=Math.random()*100+"vw";
+document.body.appendChild(g);
+setTimeout(()=>g.remove(),8000);
+},400);
+
+// Confirmación
+function mostrarConfirmacion(){
+document.getElementById("confirmacion").style.display="block";
+crearConfeti();
+}
+
+function enviarWhatsApp(){
+let cantidad=document.getElementById("personas").value;
+let numero="5214448574037";
+
+let mensaje=`Hola 💙 Confirmo mi asistencia al Baby Shower de NOAH.
+Iré con ${cantidad} persona(s).`;
+
+window.open(`https://wa.me/${numero}?text=${encodeURIComponent(mensaje)}`,"_blank");
+}
+
+function noAsiste(){
+document.getElementById("mensajeFinal").innerHTML=
+"<h4>💙 Gracias por avisarnos, te mandamos un fuerte abrazo 💙</h4>";
+}
+
+function abrirMapa(){
+window.open("https://maps.app.goo.gl/PsD1BdGyWuFuyV7e6","_blank");
+}
+
+// Confeti
+function crearConfeti(){
+for(let i=0;i<80;i++){
+let c=document.createElement("div");
+c.className="confeti";
+c.style.left=Math.random()*100+"vw";
+c.style.background=`hsl(${Math.random()*360},100%,50%)`;
+document.body.appendChild(c);
+setTimeout(()=>c.remove(),4000);
+}
+}
+
+</script>
+
+</body>
+</html>
